@@ -4,7 +4,7 @@ import * as Dialog from '@radix-ui/react-dialog'
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import * as Select from '@radix-ui/react-select'
 import * as Switch from '@radix-ui/react-switch'
-import * as Tooltip from '@radix-ui/react-tooltip'
+import * as RadixTooltip from '@radix-ui/react-tooltip'
 import {
   Activity, ArrowDownRight, ArrowUpRight, Bell, ChevronDown,
   ChevronRight, Command, CreditCard, Download, Ellipsis,
@@ -88,7 +88,7 @@ function App() {
       <main className="main-area">
         <header className="topbar">
           <div className="topbar-left"><button className="icon-button mobile-menu" onClick={() => setMobileOpen(true)} aria-label="Open menu"><Menu size={20}/></button><span className="breadcrumb-muted">Workspace</span><ChevronRight size={15} className="muted-icon"/><span className="breadcrumb-current">{section}</span></div>
-          <div className="topbar-actions"><div className="search-wrap"><Search size={16}/><input aria-label="Search" placeholder="Search anything..." value={query} onChange={e => setQuery(e.target.value)}/><kbd>⌘ K</kbd></div><Tooltip.Provider delayDuration={250}><Tooltip.Root><Tooltip.Trigger asChild><button className="icon-button theme-button" onClick={() => setDark(!dark)} aria-label="Toggle theme">{dark ? <Sun size={18}/> : <Moon size={18}/>}</button></Tooltip.Trigger><Tooltip.Portal><Tooltip.Content className="tooltip-content" sideOffset={8}>Switch appearance</Tooltip.Content></Tooltip.Portal></Tooltip.Root><Tooltip.Root><Tooltip.Trigger asChild><button className="icon-button notification-button" onClick={() => notify('You’re all caught up!')} aria-label="Notifications"><Bell size={18}/><i/></button></Tooltip.Trigger><Tooltip.Portal><Tooltip.Content className="tooltip-content" sideOffset={8}>Notifications</Tooltip.Content></Tooltip.Portal></Tooltip.Root></Tooltip.Provider><Avatar.Root className="avatar top-avatar"><Avatar.Fallback>JD</Avatar.Fallback></Avatar.Root></div>
+          <div className="topbar-actions"><div className="search-wrap"><Search size={16}/><input aria-label="Search" placeholder="Search anything..." value={query} onChange={e => setQuery(e.target.value)}/><kbd>⌘ K</kbd></div><RadixTooltip.Provider delayDuration={250}><RadixTooltip.Root><RadixTooltip.Trigger asChild><button className="icon-button theme-button" onClick={() => setDark(!dark)} aria-label="Toggle theme">{dark ? <Sun size={18}/> : <Moon size={18}/>}</button></RadixTooltip.Trigger><RadixTooltip.Portal><RadixTooltip.Content className="tooltip-content" sideOffset={8}>Switch appearance</RadixTooltip.Content></RadixTooltip.Portal></RadixTooltip.Root><RadixTooltip.Root><RadixTooltip.Trigger asChild><button className="icon-button notification-button" onClick={() => notify('You’re all caught up!')} aria-label="Notifications"><Bell size={18}/><i/></button></RadixTooltip.Trigger><RadixTooltip.Portal><RadixTooltip.Content className="tooltip-content" sideOffset={8}>Notifications</RadixTooltip.Content></RadixTooltip.Portal></RadixTooltip.Root></RadixTooltip.Provider><Avatar.Root className="avatar top-avatar"><Avatar.Fallback>JD</Avatar.Fallback></Avatar.Root></div>
         </header>
         <div className="page-content">
           {section === 'Overview' && <Overview period={period} setPeriod={setPeriod} orders={filteredOrders} onNew={() => setShowNewOrder(true)} onViewOrders={() => setSection('Orders')} />}
