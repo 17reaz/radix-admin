@@ -2,10 +2,9 @@ import { useMemo, useState } from 'react'
 import * as Avatar from '@radix-ui/react-avatar'
 import * as Dialog from '@radix-ui/react-dialog'
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
-import * as Tabs from '@radix-ui/react-tabs'
 import {
-  Activity, ArrowDownRight, ArrowUpRight, Bell, ChevronDown, ChevronLeft,
-  ChevronRight, CircleHelp, Command, CreditCard, Download, Ellipsis,
+  Activity, ArrowDownRight, ArrowUpRight, Bell, ChevronDown,
+  ChevronRight, Command, CreditCard, Download, Ellipsis,
   LayoutDashboard, LifeBuoy, LogOut, Menu, Moon, MoreHorizontal, Package,
   Plus, Search, Settings, ShieldCheck, ShoppingBag, Sparkles, Sun, Users,
   Wallet, X,
@@ -48,8 +47,6 @@ const products = [
   { name: 'Ceramic Vase Set', category: 'Home & Living', stock: 0, price: '$86.50', sku: 'HOM-032' },
   { name: 'Everyday Tote', category: 'Accessories', stock: 76, price: '$54.00', sku: 'BAG-008' },
 ]
-function initials(name: string) { return name.split(' ').map(x => x[0]).join('') }
-
 function App() {
   const [section, setSection] = useState<Section>('Overview')
   const [query, setQuery] = useState('')
@@ -91,7 +88,7 @@ function App() {
           <div className="topbar-actions"><div className="search-wrap"><Search size={16}/><input aria-label="Search" placeholder="Search anything..." value={query} onChange={e => setQuery(e.target.value)}/><kbd>⌘ K</kbd></div><button className="icon-button theme-button" onClick={() => setDark(!dark)} aria-label="Toggle theme">{dark ? <Sun size={18}/> : <Moon size={18}/>}</button><button className="icon-button notification-button" onClick={() => notify('You’re all caught up!')} aria-label="Notifications"><Bell size={18}/><i/></button><Avatar.Root className="avatar top-avatar"><Avatar.Fallback>JD</Avatar.Fallback></Avatar.Root></div>
         </header>
         <div className="page-content">
-          {section === 'Overview' && <Overview period={period} setPeriod={setPeriod} orders={filteredOrders} onNew={() => setShowNewOrder(true)} />}
+          {section === 'Overview' && <Overview period={period} setPeriod={setPeriod} orders={filteredOrders} onNew={() => setShowNewOrder(true)} onViewOrders={() => setSection('Orders')} />}
           {section === 'Orders' && <Orders orders={filteredOrders} onNew={() => setShowNewOrder(true)} />}
           {section === 'Customers' && <Customers query={query}/>}
           {section === 'Products' && <Products query={query}/>}
@@ -109,7 +106,7 @@ function App() {
 function PageHeading({ title, description, action }: { title: string; description: string; action?: React.ReactNode }) {
   return <div className="page-heading"><div><div className="eyebrow">YOUR BUSINESS AT A GLANCE</div><h1>{title}</h1><p>{description}</p></div>{action}</div>
 }
-function Overview({ period, setPeriod, orders, onNew }: { period: string; setPeriod: (v: string) => void; orders: typeof initialOrders; onNew: () => void }) {
+function Overview({ period, setPeriod, orders, onNew, onViewOrders }: { period: string; setPeriod: (v: string) => void; orders: typeof initialOrders; onNew: () => void; onViewOrders: () => void }) {
   return <>
     <PageHeading title="Good morning, Jordan 👋" description="Here’s what’s happening with your store today." action={<button className="button button-primary" onClick={onNew}><Plus size={17}/> Create order</button>}/>
     <div className="welcome-strip"><div className="welcome-icon"><Sparkles size={19}/></div><div><strong>Your store is looking good!</strong><span>You’re up 12.8% in revenue compared to last week. Keep it going.</span></div><button onClick={() => window.scrollTo({top:650,behavior:'smooth'})}>View report <ArrowUpRight size={14}/></button></div>
@@ -124,7 +121,7 @@ function Overview({ period, setPeriod, orders, onNew }: { period: string; setPer
       <section className="panel revenue-panel"><div className="panel-heading"><div><h2>Revenue over time</h2><p>Track your store’s revenue performance</p></div><DropdownMenu.Root><DropdownMenu.Trigger asChild><button className="button button-quiet">This week <ChevronDown size={14}/></button></DropdownMenu.Trigger><DropdownMenu.Portal><DropdownMenu.Content className="dropdown" align="end"><DropdownMenu.Item className="dropdown-item">This week</DropdownMenu.Item><DropdownMenu.Item className="dropdown-item">Last week</DropdownMenu.Item><DropdownMenu.Item className="dropdown-item">This month</DropdownMenu.Item></DropdownMenu.Content></DropdownMenu.Portal></DropdownMenu.Root></div><div className="chart-legend"><span><i className="legend-blue"/> Revenue</span><span><i className="legend-gray"/> Previous period</span></div><div className="chart-wrap"><ResponsiveContainer width="100%" height="100%"><AreaChart data={sales} margin={{top:12,right:8,left:-18,bottom:0}}><defs><linearGradient id="revenueFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#6558d3" stopOpacity={0.18}/><stop offset="100%" stopColor="#6558d3" stopOpacity={0}/></linearGradient></defs><CartesianGrid vertical={false} stroke="var(--line)" strokeDasharray="4 4"/><XAxis dataKey="day" axisLine={false} tickLine={false} tick={{fill:'var(--muted)',fontSize:12}} dy={10}/><YAxis axisLine={false} tickLine={false} tick={{fill:'var(--muted)',fontSize:11}} tickFormatter={v => '$'+v/1000+'k'} ticks={[0,2000,4000,6000,8000,10000]}/><Tooltip contentStyle={{borderRadius:10,border:'1px solid var(--line)',background:'var(--panel)',fontSize:12}} formatter={(v) => ['$'+Number(v).toLocaleString(),'Revenue']}/><Area type="monotone" dataKey="revenue" stroke="#6558d3" strokeWidth={2.5} fill="url(#revenueFill)" activeDot={{r:5,strokeWidth:0}}/></AreaChart></ResponsiveContainer></div></section>
       <section className="panel channel-panel"><div className="panel-heading"><div><h2>Sales by channel</h2><p>Where your orders come from</p></div><button className="icon-button"><Ellipsis size={19}/></button></div><div className="channel-total"><strong>$48,294</strong><span><ArrowUpRight size={14}/> 12.8%</span></div><div className="channel-bars"><div><span>Website <b>64%</b></span><i><em style={{width:'64%'}}/></i></div><div><span>Marketplace <b>24%</b></span><i><em style={{width:'24%',background:'#a69ce9'}}/></i></div><div><span>Social media <b>12%</b></span><i><em style={{width:'12%',background:'#c8c2f2'}}/></i></div></div><div className="channel-foot"><span><i className="dot-purple"/> Website</span><span><i className="dot-lilac"/> Marketplace</span><span><i className="dot-pale"/> Social</span></div></section>
     </div>
-    <section className="panel orders-panel"><div className="panel-heading"><div><h2>Recent orders</h2><p>You have {orders.length} orders in this view</p></div><button className="button button-quiet" onClick={() => window.dispatchEvent(new CustomEvent('show-orders'))}>View all <ArrowUpRight size={14}/></button></div><OrderTable orders={orders.slice(0,5)}/></section>
+    <section className="panel orders-panel"><div className="panel-heading"><div><h2>Recent orders</h2><p>You have {orders.length} orders in this view</p></div><button className="button button-quiet" onClick={onViewOrders}>View all <ArrowUpRight size={14}/></button></div><OrderTable orders={orders.slice(0,5)}/></section>
   </>
 }
 function Stat({ icon: Icon, label, value, change, positive, note }: { icon: typeof Wallet; label: string; value: string; change: string; positive: boolean; note: string }) {
