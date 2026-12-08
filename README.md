@@ -6,8 +6,8 @@ A responsive admin dashboard starter built with **Bun + Vite + React + TypeScrip
 
 - Bun for package management and scripts
 - Vite + React + TypeScript
-- Radix UI Primitives (Avatar, Dialog, Dropdown Menu)
-- Tailwind CSS v4 (Vite plugin) plus custom dashboard styling
+- Radix UI Primitives (Avatar, Dialog, Dropdown Menu, Select, Switch, Tooltip)
+- Tailwind CSS v4 (Vite plugin) with a polished, borderless showcase UI
 - Lucide React icons
 - Recharts for dashboard analytics
 
